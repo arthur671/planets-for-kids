@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>Planets for Kids</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="scene"></canvas>
+    <div id="tags"></div>
+
+    <div id="card" class="panel">
+        <h1 id="title"></h1>
+        <ul id="facts"></ul>
+    </div>
+
+    <div id="buttons">
+        <button id="slow" aria-label="Slower">🐢</button>
+        <button id="fast" aria-label="Faster">🐇</button>
+        <button id="pause" aria-label="Pause">⏸️</button>
+        <button id="tour" aria-label="Rocket tour">🚀</button>
+        <button id="comet" aria-label="Comet">☄️</button>
+        <button id="home" aria-label="Home">🏠</button>
+        <button id="lang" aria-label="Language">EN</button>
+    </div>
+
+    <div id="bar"><div id="bar-inner" class="panel"></div></div>
+    <div id="toast"></div>
+
+    <div id="loading">
+        <div id="loading-rocket">🚀</div>
+        <div id="loading-track"><div id="loading-fill"></div></div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

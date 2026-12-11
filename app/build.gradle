@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The upload key for Google Play lives outside the project history, see keystore.properties.
+def keys = new Properties()
+def keysFile = rootProject.file('keystore.properties')
+if (keysFile.exists()) {
+    keysFile.withInputStream { keys.load(it) }
+}
+
+android {
+    namespace 'io.github.arthur671.planets'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'io.github.arthur671.planets'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keysFile.exists()) {
+                storeFile rootProject.file(keys['storeFile'])
+                storePassword keys['storePassword']
+                keyAlias keys['keyAlias']
+                keyPassword keys['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keysFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

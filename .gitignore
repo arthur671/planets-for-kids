@@ -1,4 +1,7 @@
 build/
 .gradle/
-web-old/
-hs_err_pid*.log
+local.properties
+# The Google Play upload key and its password must never be published.
+keystore.properties
+*.jks
+*.keystore

@@ -1,87 +1,52 @@
 # Planets for Kids 🚀
 
-**A 3D solar system that small children can fly through by themselves.**
-Click a planet, and a little rocket takes you there. No reading needed, no menus, no ads, no internet.
+A 3D solar system for small children, as an Android app: tap a planet and a little rocket flies you there.
 
-Made by a dad for his own two small children, for ages 4 and up.
+The earlier Windows version (Java, jMonkeyEngine) is no longer maintained. Its last state is the tag [`desktop-final`](../../tree/desktop-final), and the [v1.0.0 release](../../releases/tag/v1.0.0) still has its download.
 
-![The whole solar system with the planet picker at the bottom](docs/overview.png)
+It is a small web page (Three.js) shown full screen inside an Android app. The app asks for no permissions,
+not even internet: every file comes from inside the app.
 
-## What children can do
+## Layout
 
-- **Click any planet** (in space or in the picture bar at the bottom) and ride along as the rocket flies there.
-- **Turtle and rabbit** buttons make everything slower or faster.
-- **Rocket button** starts a tour that visits the Sun and every planet, one after the other.
-- **Star button** sends a comet swinging around the Sun.
-- **House button** goes back to the whole solar system.
-- Drag with the mouse to look around, scroll to zoom.
+| Path | What it is |
+|------|------------|
+| `app/src/main/assets/www/` | The simulation: `index.html`, `style.css`, `app.js`, `textures.js`, `three.module.min.js` (Three.js r160, MIT) |
+| `app/src/main/java/.../MainActivity.java` | Shows the page full screen and serves its files |
+| `store/` | Play Store texts, icon, feature graphic and screenshots |
+| `PRIVACY.md` | Privacy policy |
+| `upload-key.jks`, `keystore.properties` | Google Play upload key and its password. **Not in git. Keep a backup.** |
 
-Each stop shows the name and three short facts a grown-up can read out loud, such as
-"Saturn is so light it could float on water!"
-The **EN / DE** button switches all text between English and German.
+## Build
 
-| | |
-|---|---|
-| ![Earth with clouds, the Moon and the rocket](docs/earth.png) | ![Saturn and its rings](docs/saturn.png) |
+Needs JDK 17 or newer and the Android SDK (path in `local.properties`).
 
-## Download and play (Windows)
+```bash
+./gradlew bundleRelease     # app/build/outputs/bundle/release/app-release.aab  (for Google Play)
+./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk     (to install directly)
+```
 
-1. Download **Planets-windows.zip** from the [latest release](../../releases/latest).
-2. Unzip it anywhere.
-3. Double-click **Planets.exe** in the `Planets` folder.
+For every new upload to Google Play, raise `versionCode` in `app/build.gradle` by one.
 
-Nothing to install: the zip brings its own Java. It needs 64-bit Windows and a graphics card
-or chip from roughly the last ten years.
+## Try the page in a desktop browser
 
-The program is not code-signed, so Windows may show a blue "Windows protected your PC" box
-the first time. Click *More info*, then *Run anyway*.
+```bash
+cd app/src/main/assets/www && python3 -m http.server 8765
+```
 
-Press `Esc` to quit.
+Then open `http://localhost:8765`. Add `?select=3&lang=de` to start at Earth in German.
 
-## Keyboard (for grown-ups)
+## Test on the emulator
 
-| Key | What it does |
-|-----|--------------|
-| `1` to `8` | Fly to Mercury … Neptune |
-| `0` | Fly to the Sun |
-| `←` `→` | Previous / next stop |
-| `↑` `↓` | Faster / slower |
-| `Space` | Pause |
-| `T` | Rocket tour on / off |
-| `C` | Launch a comet |
-| `H` | Back to the whole solar system |
-| `L` | English / German |
-| `Esc` | Quit |
-
-## Good to know
-
-- Sizes, distances and speeds are **not to scale**. In a true-scale model the planets would be
-  invisible dots and Neptune would need more than an hour for one lap.
-- All eight planets, the Moon, Jupiter's four big moons, Titan, Saturn's rings and the asteroid
-  belt are there. The planet surfaces are painted by the program itself, they are not photos.
-- There is no sound.
-
-## Run from source
-
-You need Java 21 or newer. Everything else is downloaded by the build.
-
-| System | Command |
-|--------|---------|
-| Windows | `run.bat` |
-| Linux, or WSL on Windows | `./run.sh` |
-
-To build the Windows zip yourself, run `package-windows.ps1` in PowerShell.
-
-The code is four Java files in `src/main/java/planets`, built with
-[jMonkeyEngine](https://jmonkeyengine.org/) 3.9.
+```bash
+~/Android/Sdk/emulator/emulator -avd planets -gpu swiftshader_indirect
+~/Android/Sdk/platform-tools/adb install -r app/build/outputs/apk/release/app-release.apk
+```
 
 ## Support
 
 If your kids had fun with this, you can [buy me a coffee on Ko-fi](https://ko-fi.com/arthur9366) ☕
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/arthur9366)
-
 ## License
 
-[MIT](LICENSE). jMonkeyEngine and LWJGL, which the download includes, are under their own
-BSD-style licenses.
+[MIT](LICENSE). Three.js, which the app includes, is also MIT.
